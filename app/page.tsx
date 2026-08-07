@@ -94,6 +94,8 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="smoke-transition smoke-transition--dark" aria-hidden="true" />
+
       <section className="chapter scarcity" aria-labelledby="scarcity-title">
         <div className="scarcity__presence" aria-hidden="true" />
         <div className="chapter__inner scarcity__inner" data-reveal>
@@ -107,6 +109,8 @@ export default function Home() {
         </div>
       </section>
 
+      <div className="smoke-transition smoke-transition--dark-to-light" aria-hidden="true" />
+
       <section className="chapter craft" aria-labelledby="craft-title">
         <div className="craft__heat" aria-hidden="true" />
         <div className="chapter__inner craft__inner" data-reveal>
@@ -119,6 +123,8 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      <div className="smoke-transition smoke-transition--light-to-dark" aria-hidden="true" />
 
       <section className="chapter invitation" aria-labelledby="invitation-title">
         <div className="invitation__glow" aria-hidden="true" />

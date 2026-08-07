@@ -107,6 +107,79 @@ a {
   overflow: hidden;
 }
 
+.smoke-transition {
+  --smoke-from: var(--black);
+  --smoke-mid: #17110d;
+  --smoke-to: var(--black);
+  position: relative;
+  z-index: 5;
+  height: clamp(12rem, 26vh, 20rem);
+  margin-block: -12vh;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--smoke-from) 0%,
+    var(--smoke-from) 16%,
+    var(--smoke-mid) 51%,
+    var(--smoke-to) 84%,
+    var(--smoke-to) 100%
+  );
+}
+
+.smoke-transition::before,
+.smoke-transition::after {
+  content: "";
+  position: absolute;
+  inset: -42% -12%;
+  filter: blur(30px);
+  will-change: transform, opacity;
+}
+
+.smoke-transition::before {
+  background:
+    radial-gradient(ellipse at 8% 55%, transparent 0 21%, rgba(199, 171, 114, 0.12) 29%, transparent 47%),
+    radial-gradient(ellipse at 38% 42%, transparent 0 18%, rgba(107, 74, 40, 0.12) 28%, transparent 49%),
+    radial-gradient(ellipse at 68% 60%, transparent 0 22%, rgba(199, 171, 114, 0.1) 31%, transparent 52%),
+    radial-gradient(ellipse at 95% 40%, transparent 0 17%, rgba(91, 59, 30, 0.13) 27%, transparent 46%);
+  opacity: 0.62;
+  animation: smoke-drift 18s var(--ease-heavy) infinite alternate;
+}
+
+.smoke-transition::after {
+  inset: -25% -8%;
+  background:
+    radial-gradient(ellipse at 24% 52%, rgba(199, 171, 114, 0.08), transparent 42%),
+    radial-gradient(ellipse at 55% 47%, rgba(36, 20, 13, 0.2), transparent 45%),
+    radial-gradient(ellipse at 82% 56%, rgba(199, 171, 114, 0.07), transparent 38%);
+  filter: blur(42px);
+  opacity: 0.58;
+  animation: smoke-breathe 22s var(--ease-heavy) infinite alternate;
+}
+
+.smoke-transition--dark-to-light {
+  --smoke-from: var(--black);
+  --smoke-mid: #7f7463;
+  --smoke-to: var(--cream);
+}
+
+.smoke-transition--light-to-dark {
+  --smoke-from: var(--cream);
+  --smoke-mid: #766a5a;
+  --smoke-to: var(--black);
+}
+
+.smoke-transition--dark-to-light::before,
+.smoke-transition--light-to-dark::before {
+  opacity: 0.48;
+  mix-blend-mode: multiply;
+}
+
+.smoke-transition--dark-to-light::after,
+.smoke-transition--light-to-dark::after {
+  opacity: 0.42;
+}
+
 .chapter__inner {
   position: relative;
   z-index: 2;
@@ -526,6 +599,28 @@ a {
   }
 }
 
+@keyframes smoke-drift {
+  from {
+    transform: translate3d(-2%, 1%, 0) scale(1.02);
+  }
+
+  to {
+    transform: translate3d(2%, -1%, 0) scale(1.06);
+    opacity: 0.78;
+  }
+}
+
+@keyframes smoke-breathe {
+  from {
+    transform: translate3d(1%, -1%, 0) scale(1.01);
+  }
+
+  to {
+    transform: translate3d(-1%, 1%, 0) scale(1.05);
+    opacity: 0.76;
+  }
+}
+
 @keyframes received {
   from {
     opacity: 0;
@@ -552,6 +647,12 @@ a {
   .chapter__inner {
     width: auto;
     margin-inline: 1.6rem;
+  }
+
+  .smoke-transition {
+    height: 20vh;
+    min-height: 9rem;
+    margin-block: -9vh;
   }
 
   .scarcity {
