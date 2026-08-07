@@ -114,11 +114,24 @@ a {
 .chapter__image {
   object-fit: cover;
   transform: scale(1.015);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 91%, transparent 100%);
 }
 
 .chapter__shade {
   z-index: 1;
   pointer-events: none;
+}
+
+.chapter__shade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 6, 5, 0.025);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 12%, transparent 86%, #000 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 12%, transparent 86%, #000 100%);
 }
 
 .chapter__inner {
@@ -171,7 +184,7 @@ a {
 .scarcity__shade {
   background:
     linear-gradient(90deg, rgba(7, 6, 5, 0.92) 0%, rgba(7, 6, 5, 0.7) 34%, rgba(7, 6, 5, 0.08) 68%),
-    linear-gradient(180deg, rgba(7, 6, 5, 0.2), transparent 45%, rgba(7, 6, 5, 0.48));
+    linear-gradient(180deg, #070605 0%, rgba(7, 6, 5, 0.44) 6%, transparent 15%, transparent 83%, rgba(7, 6, 5, 0.56) 94%, #070605 100%);
 }
 
 .scarcity__inner {
@@ -210,7 +223,7 @@ a {
 .craft__shade {
   background:
     linear-gradient(90deg, rgba(7, 6, 5, 0.92) 0%, rgba(7, 6, 5, 0.72) 37%, rgba(7, 6, 5, 0.14) 72%),
-    linear-gradient(180deg, rgba(7, 6, 5, 0.34), transparent 44%, rgba(7, 6, 5, 0.5));
+    linear-gradient(180deg, #070605 0%, rgba(7, 6, 5, 0.48) 6%, transparent 15%, transparent 83%, rgba(7, 6, 5, 0.58) 94%, #070605 100%);
 }
 
 .craft__inner {
@@ -480,7 +493,7 @@ a {
   .scarcity__shade {
     background:
       linear-gradient(90deg, rgba(7, 6, 5, 0.88), rgba(7, 6, 5, 0.34) 72%, rgba(7, 6, 5, 0.12)),
-      linear-gradient(180deg, rgba(7, 6, 5, 0.16), transparent 38%, rgba(7, 6, 5, 0.72));
+      linear-gradient(180deg, #070605 0%, rgba(7, 6, 5, 0.42) 7%, transparent 17%, transparent 79%, rgba(7, 6, 5, 0.7) 92%, #070605 100%);
   }
 
   .scarcity__inner {
@@ -504,7 +517,7 @@ a {
   .craft__shade {
     background:
       linear-gradient(90deg, rgba(7, 6, 5, 0.9), rgba(7, 6, 5, 0.48) 72%, rgba(7, 6, 5, 0.18)),
-      linear-gradient(180deg, rgba(7, 6, 5, 0.22), transparent 38%, rgba(7, 6, 5, 0.7));
+      linear-gradient(180deg, #070605 0%, rgba(7, 6, 5, 0.45) 7%, transparent 17%, transparent 79%, rgba(7, 6, 5, 0.7) 92%, #070605 100%);
   }
 
   .craft__inner {
