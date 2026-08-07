@@ -92,7 +92,8 @@ export default function Home() {
       </section>
 
       <section className="chapter scarcity" aria-labelledby="scarcity-title">
-        <div className="scarcity__presence" aria-hidden="true" />
+        <img className="chapter__image scarcity__image" src="/bean.jpg" alt="" loading="lazy" decoding="async" />
+        <div className="chapter__shade scarcity__shade" aria-hidden="true" />
         <div className="chapter__inner scarcity__inner" data-reveal>
           <h2 id="scarcity-title" className="scarcity__statement">
             Beans selected by hand
@@ -101,10 +102,9 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="smoke-transition smoke-transition--dark-to-light" aria-hidden="true" />
-
       <section className="chapter craft" aria-labelledby="craft-title">
-        <div className="craft__heat" aria-hidden="true" />
+        <img className="chapter__image craft__image" src="/torrefaction.jpg" alt="" loading="lazy" decoding="async" />
+        <div className="chapter__shade craft__shade" aria-hidden="true" />
         <div className="chapter__inner craft__inner" data-reveal>
           <h2 id="craft-title" className="craft__title">
             Torréfaction
@@ -112,8 +112,6 @@ export default function Home() {
           <p className="craft__statement">Italian coffee masters. Champagne experts.</p>
         </div>
       </section>
-
-      <div className="smoke-transition smoke-transition--light-to-dark" aria-hidden="true" />
 
       <section className="chapter invitation" aria-labelledby="invitation-title">
         <div className="invitation__glow" aria-hidden="true" />
