@@ -114,15 +114,6 @@ a {
   margin-inline: auto;
 }
 
-.eyebrow {
-  margin: 0 0 clamp(3.5rem, 9vh, 7.5rem);
-  font-size: 0.64rem;
-  font-weight: 400;
-  letter-spacing: 0.27em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-
 .supporting {
   max-width: 31rem;
   margin: clamp(2.8rem, 6vh, 5rem) 0 0;
@@ -133,9 +124,9 @@ a {
   line-height: 1.8;
 }
 
-[data-reveal] .eyebrow,
 [data-reveal] h2,
 [data-reveal] .supporting,
+[data-reveal] .scarcity__measure,
 [data-reveal] .craft__statement,
 [data-reveal] .request {
   opacity: 0;
@@ -145,9 +136,9 @@ a {
     transform 2.4s var(--ease-heavy);
 }
 
-[data-visible="true"] .eyebrow,
 [data-visible="true"] h2,
 [data-visible="true"] .supporting,
+[data-visible="true"] .scarcity__measure,
 [data-visible="true"] .craft__statement,
 [data-visible="true"] .request {
   opacity: 1;
@@ -162,7 +153,8 @@ a {
   transition-delay: 0.38s;
 }
 
-[data-reveal] .supporting {
+[data-reveal] .supporting,
+[data-reveal] .scarcity__measure {
   transition-delay: 0.58s;
 }
 
@@ -218,18 +210,29 @@ a {
   padding-block: 16vh;
 }
 
-.scarcity .eyebrow {
-  color: rgba(199, 171, 114, 0.64);
+.scarcity__quantity {
+  margin: 0;
+  color: var(--cream);
+  font-family: var(--font-editorial), "Bodoni 72", Didot, serif;
+  font-size: clamp(5.5rem, 14vw, 14rem);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
 }
 
-.scarcity h2 {
-  max-width: 49rem;
-  margin: 0;
-  font-family: var(--font-editorial), "Bodoni 72", Didot, serif;
-  font-size: clamp(3rem, 6.4vw, 7rem);
+.scarcity__measure {
+  margin: clamp(3.2rem, 7vh, 5.5rem) 0 0 0.35rem;
+  color: rgba(207, 197, 182, 0.62);
+  font-size: clamp(0.64rem, 0.78vw, 0.78rem);
   font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 1.04;
+  letter-spacing: 0.22em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.scarcity__measure span {
+  display: block;
+  color: rgba(199, 171, 114, 0.58);
 }
 
 .craft {
@@ -268,10 +271,6 @@ a {
   padding-block: 15vh;
 }
 
-.craft .eyebrow {
-  color: rgba(36, 20, 13, 0.61);
-}
-
 .craft__title {
   margin: 0;
   font-family: var(--font-editorial), "Bodoni 72", Didot, serif;
@@ -282,6 +281,7 @@ a {
 }
 
 .craft__statement {
+  max-width: 44rem;
   margin: clamp(3.5rem, 8vh, 6.5rem) 0 0;
   font-family: var(--font-editorial), "Bodoni 72", Didot, serif;
   font-size: clamp(1.55rem, 2.6vw, 2.75rem);
@@ -322,10 +322,6 @@ a {
   z-index: 2;
   width: min(100%, 68rem);
   margin: 0 auto;
-}
-
-.invitation .eyebrow {
-  color: rgba(199, 171, 114, 0.6);
 }
 
 .invitation h2 {
@@ -558,10 +554,6 @@ a {
     margin-inline: 1.6rem;
   }
 
-  .eyebrow {
-    margin-bottom: 4.5rem;
-  }
-
   .scarcity {
     min-height: 108svh;
     align-items: flex-end;
@@ -578,9 +570,14 @@ a {
     padding-block: 14vh 16vh;
   }
 
-  .scarcity h2 {
-    font-size: clamp(2.8rem, 13vw, 4.25rem);
-    line-height: 1.02;
+  .scarcity__quantity {
+    font-size: clamp(5rem, 25vw, 8rem);
+    line-height: 0.86;
+  }
+
+  .scarcity__measure {
+    margin-top: 3rem;
+    margin-left: 0.2rem;
   }
 
   .supporting {

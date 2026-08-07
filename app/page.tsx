@@ -97,10 +97,12 @@ export default function Home() {
       <section className="chapter scarcity" aria-labelledby="scarcity-title">
         <div className="scarcity__presence" aria-hidden="true" />
         <div className="chapter__inner scarcity__inner" data-reveal>
-          <p className="eyebrow">01 / SCARCITY</p>
-          <h2 id="scarcity-title">A harvest measured in handfuls, not tonnes.</h2>
-          <p className="supporting">
-            From a singular origin, available only in quantities nature allows.
+          <h2 id="scarcity-title" className="scarcity__quantity">
+            10,000
+          </h2>
+          <p className="scarcity__measure">
+            beans selected by hand
+            <span>each year</span>
           </p>
         </div>
       </section>
@@ -108,13 +110,12 @@ export default function Home() {
       <section className="chapter craft" aria-labelledby="craft-title">
         <div className="craft__heat" aria-hidden="true" />
         <div className="chapter__inner craft__inner" data-reveal>
-          <p className="eyebrow">02 / TORRÉFACTION</p>
           <h2 id="craft-title" className="craft__title">
             Torréfaction
           </h2>
-          <p className="craft__statement">Italian fire. French restraint.</p>
+          <p className="craft__statement">Italian coffee masters. Champagne experts.</p>
           <p className="supporting">
-            Roasted slowly, guided by generations of instinct rather than time.
+            A singular blend, composed between two traditions of exacting taste.
           </p>
         </div>
       </section>
@@ -122,7 +123,6 @@ export default function Home() {
       <section className="chapter invitation" aria-labelledby="invitation-title">
         <div className="invitation__glow" aria-hidden="true" />
         <div className="invitation__content" data-reveal>
-          <p className="eyebrow">03 / PRIVATE ACCESS</p>
           <h2 id="invitation-title">
             <span>OR NOIR is not sold.</span>
             <span className="offered">It is offered.</span>
