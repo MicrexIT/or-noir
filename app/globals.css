@@ -49,7 +49,6 @@ a {
   --hero-progress: 0;
   --hero-scale: 1;
   --hero-veil: 0.45;
-  --hero-shift: 0px;
   position: relative;
   z-index: 0;
   height: 148svh;
@@ -86,19 +85,16 @@ a {
   opacity: var(--hero-veil);
 }
 
-.wordmark {
+.sr-only {
   position: absolute;
-  left: clamp(1.8rem, 7vw, 8rem);
-  bottom: clamp(3rem, 11vh, 8rem);
-  margin: 0;
-  color: var(--cream);
-  font-family: var(--font-editorial), "Bodoni 72", Didot, serif;
-  font-size: clamp(1.55rem, 2.55vw, 2.7rem);
-  font-weight: 400;
-  letter-spacing: 0.36em;
-  line-height: 1;
-  text-shadow: 0 1px 22px rgba(0, 0, 0, 0.55);
-  transform: translateY(var(--hero-shift));
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .chapter {
@@ -108,31 +104,22 @@ a {
 }
 
 .smoke-transition {
-  --smoke-from: var(--black);
-  --smoke-mid: #17110d;
-  --smoke-to: var(--black);
   position: relative;
   z-index: 5;
-  height: clamp(12rem, 26vh, 20rem);
-  margin-block: -12vh;
+  height: clamp(24rem, 52vh, 38rem);
+  margin-block: -1px;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    var(--smoke-from) 0%,
-    var(--smoke-from) 16%,
-    var(--smoke-mid) 51%,
-    var(--smoke-to) 84%,
-    var(--smoke-to) 100%
-  );
 }
 
 .smoke-transition::before,
 .smoke-transition::after {
   content: "";
   position: absolute;
-  inset: -42% -12%;
-  filter: blur(30px);
+  inset: -20% -12%;
+  filter: blur(48px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 17%, #000 83%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 17%, #000 83%, transparent);
   will-change: transform, opacity;
 }
 
@@ -142,42 +129,63 @@ a {
     radial-gradient(ellipse at 38% 42%, transparent 0 18%, rgba(107, 74, 40, 0.12) 28%, transparent 49%),
     radial-gradient(ellipse at 68% 60%, transparent 0 22%, rgba(199, 171, 114, 0.1) 31%, transparent 52%),
     radial-gradient(ellipse at 95% 40%, transparent 0 17%, rgba(91, 59, 30, 0.13) 27%, transparent 46%);
-  opacity: 0.62;
-  animation: smoke-drift 18s var(--ease-heavy) infinite alternate;
+  opacity: 0.38;
+  animation: smoke-drift 24s var(--ease-heavy) infinite alternate;
 }
 
 .smoke-transition::after {
-  inset: -25% -8%;
+  inset: -12% -8%;
   background:
     radial-gradient(ellipse at 24% 52%, rgba(199, 171, 114, 0.08), transparent 42%),
     radial-gradient(ellipse at 55% 47%, rgba(36, 20, 13, 0.2), transparent 45%),
     radial-gradient(ellipse at 82% 56%, rgba(199, 171, 114, 0.07), transparent 38%);
-  filter: blur(42px);
-  opacity: 0.58;
-  animation: smoke-breathe 22s var(--ease-heavy) infinite alternate;
+  filter: blur(64px);
+  opacity: 0.28;
+  animation: smoke-breathe 28s var(--ease-heavy) infinite alternate;
 }
 
 .smoke-transition--dark-to-light {
-  --smoke-from: var(--black);
-  --smoke-mid: #7f7463;
-  --smoke-to: var(--cream);
+  background: linear-gradient(
+    to bottom,
+    #070605 0%,
+    #080706 9%,
+    #0c0a08 19%,
+    #17120e 30%,
+    #2b231c 41%,
+    #4b4136 52%,
+    #756a5c 63%,
+    #a89d8e 74%,
+    #d1c7b9 84%,
+    #e8dfd2 93%,
+    #f1e9dc 100%
+  );
 }
 
 .smoke-transition--light-to-dark {
-  --smoke-from: var(--cream);
-  --smoke-mid: #766a5a;
-  --smoke-to: var(--black);
+  background: linear-gradient(
+    to bottom,
+    #f1e9dc 0%,
+    #e8dfd2 7%,
+    #d1c7b9 16%,
+    #a89d8e 26%,
+    #756a5c 37%,
+    #4b4136 48%,
+    #2b231c 59%,
+    #17120e 70%,
+    #0c0a08 81%,
+    #080706 91%,
+    #070605 100%
+  );
 }
 
 .smoke-transition--dark-to-light::before,
 .smoke-transition--light-to-dark::before {
-  opacity: 0.48;
-  mix-blend-mode: multiply;
+  opacity: 0.34;
 }
 
 .smoke-transition--dark-to-light::after,
 .smoke-transition--light-to-dark::after {
-  opacity: 0.42;
+  opacity: 0.24;
 }
 
 .chapter__inner {
@@ -187,19 +195,7 @@ a {
   margin-inline: auto;
 }
 
-.supporting {
-  max-width: 31rem;
-  margin: clamp(2.8rem, 6vh, 5rem) 0 0;
-  color: rgba(207, 197, 182, 0.68);
-  font-size: clamp(0.75rem, 0.85vw, 0.9rem);
-  font-weight: 300;
-  letter-spacing: 0.065em;
-  line-height: 1.8;
-}
-
 [data-reveal] h2,
-[data-reveal] .supporting,
-[data-reveal] .scarcity__measure,
 [data-reveal] .craft__statement,
 [data-reveal] .request {
   opacity: 0;
@@ -210,8 +206,6 @@ a {
 }
 
 [data-visible="true"] h2,
-[data-visible="true"] .supporting,
-[data-visible="true"] .scarcity__measure,
 [data-visible="true"] .craft__statement,
 [data-visible="true"] .request {
   opacity: 1;
@@ -224,11 +218,6 @@ a {
 
 [data-reveal] .craft__statement {
   transition-delay: 0.38s;
-}
-
-[data-reveal] .supporting,
-[data-reveal] .scarcity__measure {
-  transition-delay: 0.58s;
 }
 
 [data-reveal] .request {
@@ -283,29 +272,21 @@ a {
   padding-block: 16vh;
 }
 
-.scarcity__quantity {
+.scarcity__statement {
+  max-width: 48rem;
   margin: 0;
   color: var(--cream);
   font-family: var(--font-editorial), "Bodoni 72", Didot, serif;
-  font-size: clamp(5.5rem, 14vw, 14rem);
+  font-size: clamp(3.2rem, 7vw, 7.5rem);
   font-weight: 400;
-  letter-spacing: -0.06em;
-  line-height: 0.8;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
 }
 
-.scarcity__measure {
-  margin: clamp(3.2rem, 7vh, 5.5rem) 0 0 0.35rem;
-  color: rgba(207, 197, 182, 0.62);
-  font-size: clamp(0.64rem, 0.78vw, 0.78rem);
-  font-weight: 400;
-  letter-spacing: 0.22em;
-  line-height: 1.8;
-  text-transform: uppercase;
-}
-
-.scarcity__measure span {
+.scarcity__statement span {
   display: block;
-  color: rgba(199, 171, 114, 0.58);
+  color: var(--muted-cream);
+  font-style: italic;
 }
 
 .craft {
@@ -362,11 +343,6 @@ a {
   font-weight: 400;
   letter-spacing: -0.025em;
   line-height: 1.25;
-}
-
-.craft .supporting {
-  margin-top: 1.6rem;
-  color: rgba(36, 20, 13, 0.64);
 }
 
 .invitation {
@@ -637,22 +613,15 @@ a {
     object-position: 50% center;
   }
 
-  .wordmark {
-    left: 1.6rem;
-    bottom: 3.6rem;
-    font-size: 1.45rem;
-    letter-spacing: 0.3em;
-  }
-
   .chapter__inner {
     width: auto;
     margin-inline: 1.6rem;
   }
 
   .smoke-transition {
-    height: 20vh;
-    min-height: 9rem;
-    margin-block: -9vh;
+    height: 42vh;
+    min-height: 18rem;
+    margin-block: -1px;
   }
 
   .scarcity {
@@ -671,19 +640,10 @@ a {
     padding-block: 14vh 16vh;
   }
 
-  .scarcity__quantity {
-    font-size: clamp(5rem, 25vw, 8rem);
-    line-height: 0.86;
-  }
-
-  .scarcity__measure {
-    margin-top: 3rem;
-    margin-left: 0.2rem;
-  }
-
-  .supporting {
-    max-width: 19rem;
-    font-size: 0.74rem;
+  .scarcity__statement {
+    max-width: 20rem;
+    font-size: clamp(3rem, 14vw, 4.5rem);
+    line-height: 1;
   }
 
   .craft {
@@ -761,8 +721,7 @@ a {
     transition-delay: 0ms !important;
   }
 
-  .hero__stage,
-  .wordmark {
+  .hero__stage {
     transform: none;
   }
 }

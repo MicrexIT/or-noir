@@ -30,7 +30,6 @@ export default function Home() {
       hero.style.setProperty("--hero-progress", progress.toString());
       hero.style.setProperty("--hero-scale", (1 + progress * 0.025).toString());
       hero.style.setProperty("--hero-veil", (0.45 + progress * 1.2).toString());
-      hero.style.setProperty("--hero-shift", `${progress * -12}px`);
     };
 
     const onScroll = () => {
@@ -72,7 +71,8 @@ export default function Home() {
 
   return (
     <main>
-      <section ref={heroRef} className="hero" aria-labelledby="hero-title">
+      <section ref={heroRef} className="hero" aria-label="OR NOIR">
+        <h1 className="sr-only">OR NOIR</h1>
         <div className="hero__stage">
           <video
             ref={videoRef}
@@ -88,24 +88,16 @@ export default function Home() {
             <source src="/or-noir-film.mp4" type="video/mp4" />
           </video>
           <div className="hero__veil" />
-          <h1 id="hero-title" className="wordmark">
-            OR NOIR
-          </h1>
         </div>
       </section>
-
-      <div className="smoke-transition smoke-transition--dark" aria-hidden="true" />
 
       <section className="chapter scarcity" aria-labelledby="scarcity-title">
         <div className="scarcity__presence" aria-hidden="true" />
         <div className="chapter__inner scarcity__inner" data-reveal>
-          <h2 id="scarcity-title" className="scarcity__quantity">
-            10,000
-          </h2>
-          <p className="scarcity__measure">
-            beans selected by hand
+          <h2 id="scarcity-title" className="scarcity__statement">
+            Beans selected by hand
             <span>each year</span>
-          </p>
+          </h2>
         </div>
       </section>
 
@@ -118,9 +110,6 @@ export default function Home() {
             Torréfaction
           </h2>
           <p className="craft__statement">Italian coffee masters. Champagne experts.</p>
-          <p className="supporting">
-            A singular blend, composed between two traditions of exacting taste.
-          </p>
         </div>
       </section>
 
